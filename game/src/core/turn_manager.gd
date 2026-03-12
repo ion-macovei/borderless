@@ -1,0 +1,66 @@
+## TurnManager — Advances game time and resolves all queued actions.
+## One turn = one day. Costs Iron Coins to advance.
+extends Node
+
+signal turn_resolution_started()
+signal turn_resolution_finished()
+
+var current_turn: int = 1
+var _queued_actions: Array[Dictionary] = []
+
+
+func advance_turn() -> void:
+	if not ResourceManager.can_advance_turn():
+		EventBus.notification_pushed.emit("Not enough Iron Coins to advance.", "warning")
+		return
+
+	ResourceManager.spend({ ResourceManager.ResourceType.IRON_COINS: ResourceManager.TURN_COST })
+	EventBus.turn_ended.emit(current_turn)
+
+	turn_resolution_started.emit()
+	await _resolve_all_actions()
+	turn_resolution_finished.emit()
+
+	current_turn += 1
+	EventBus.turn_advanced.emit(current_turn)
+	EventBus.turn_started.emit(current_turn)
+
+
+func queue_action(action: Dictionary) -> void:
+	# action = { type, data, turns_remaining }
+	_queued_actions.append(action)
+
+
+func _resolve_all_actions() -> void:
+	var completed: Array[int] = []
+
+	for i in _queued_actions.size():
+		var action: Dictionary = _queued_actions[i]
+		action["turns_remaining"] -= 1
+
+		if action["turns_remaining"] <= 0:
+			_complete_action(action)
+			completed.append(i)
+
+	# Remove completed (reverse order to preserve indices)
+	completed.reverse()
+	for i in completed:
+		_queued_actions.remove_at(i)
+
+
+func _complete_action(action: Dictionary) -> void:
+	match action["type"]:
+		"build_structure":
+			EventBus.structure_built.emit(action["settlement_id"], action["structure_id"])
+		"train_unit":
+			EventBus.unit_trained.emit(action["settlement_id"], action["unit_type"])
+		"move_units":
+			EventBus.units_moved.emit(
+				action["from"],
+				action["to"],
+				action["count"]
+			)
+		"build_settlement":
+			EventBus.settlement_built.emit(action["settlement_data"])
+		"battle":
+			EventBus.battle_started.emit(action["attacker"], action["defender"])

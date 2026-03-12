@@ -1,0 +1,160 @@
+{
+  "farm": {
+    "id": "farm",
+    "name": "Farm",
+    "description": "Increases Food capacity by 1.",
+    "icon": "farm",
+    "terrain_bonus": ["heartland"],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "food": 1, "lumber": 20 },
+        "turns": 1,
+        "production": { "food_capacity": 1 }
+      },
+      "2": {
+        "cost": { "iron_coins": 0, "lumber": 60, "stone": 20 },
+        "turns": 2,
+        "production": { "food_capacity": 2 }
+      },
+      "3": {
+        "cost": { "iron_coins": 0, "lumber": 120, "stone": 60 },
+        "turns": 3,
+        "production": { "food_capacity": 4 }
+      }
+    }
+  },
+  "lumberyard": {
+    "id": "lumberyard",
+    "name": "Lumberyard",
+    "description": "Produces Lumber each turn.",
+    "icon": "lumberyard",
+    "terrain_bonus": ["forest"],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "lumber": 30 },
+        "turns": 1,
+        "production": { "lumber": 20 }
+      },
+      "2": {
+        "cost": { "iron_coins": 0, "lumber": 80, "stone": 20 },
+        "turns": 2,
+        "production": { "lumber": 40 }
+      },
+      "3": {
+        "cost": { "iron_coins": 0, "lumber": 150, "stone": 60 },
+        "turns": 3,
+        "production": { "lumber": 80 }
+      }
+    }
+  },
+  "quarry": {
+    "id": "quarry",
+    "name": "Quarry",
+    "description": "Produces Stone each turn.",
+    "icon": "quarry",
+    "terrain_bonus": ["mountain"],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "lumber": 40 },
+        "turns": 2,
+        "production": { "stone": 15 }
+      },
+      "2": {
+        "cost": { "iron_coins": 0, "lumber": 100, "stone": 30 },
+        "turns": 3,
+        "production": { "stone": 35 }
+      },
+      "3": {
+        "cost": { "iron_coins": 0, "lumber": 200, "stone": 80 },
+        "turns": 4,
+        "production": { "stone": 70 }
+      }
+    }
+  },
+  "mine": {
+    "id": "mine",
+    "name": "Mine",
+    "description": "Produces Metal each turn.",
+    "icon": "mine",
+    "terrain_bonus": ["mountain"],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "lumber": 40, "stone": 20 },
+        "turns": 2,
+        "production": { "metal": 10 }
+      },
+      "2": {
+        "cost": { "iron_coins": 0, "lumber": 100, "stone": 50 },
+        "turns": 3,
+        "production": { "metal": 25 }
+      },
+      "3": {
+        "cost": { "iron_coins": 0, "lumber": 200, "stone": 100 },
+        "turns": 4,
+        "production": { "metal": 50 }
+      }
+    }
+  },
+  "barracks": {
+    "id": "barracks",
+    "name": "Barracks",
+    "description": "Trains military units. Higher levels unlock stronger units.",
+    "icon": "barracks",
+    "terrain_bonus": [],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "lumber": 60, "stone": 20 },
+        "turns": 2,
+        "unlocks_units": ["guard"]
+      },
+      "2": {
+        "cost": { "iron_coins": 0, "lumber": 120, "stone": 60 },
+        "turns": 3,
+        "unlocks_units": ["guard", "archer"]
+      },
+      "3": {
+        "cost": { "iron_coins": 0, "lumber": 200, "stone": 120, "metal": 40 },
+        "turns": 4,
+        "unlocks_units": ["guard", "archer", "ranger"]
+      }
+    }
+  },
+  "watchtower": {
+    "id": "watchtower",
+    "name": "Watchtower",
+    "description": "Reveals nearby fog of war and provides advance warning of threats.",
+    "icon": "watchtower",
+    "terrain_bonus": ["borderland"],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "lumber": 50, "stone": 30 },
+        "turns": 2,
+        "production": { "vision_range": 2 }
+      }
+    }
+  },
+  "tavern": {
+    "id": "tavern",
+    "name": "Tavern",
+    "description": "Generates Iron Coins each turn from passing merchants and locals.",
+    "icon": "tavern",
+    "terrain_bonus": ["heartland", "coastal"],
+    "levels": {
+      "1": {
+        "cost": { "iron_coins": 0, "lumber": 40 },
+        "turns": 1,
+        "production": { "iron_coins": 15 }
+      },
+      "2": {
+        "cost": { "iron_coins": 0, "lumber": 100, "stone": 30 },
+        "turns": 2,
+        "production": { "iron_coins": 35 }
+      },
+      "3": {
+        "cost": { "iron_coins": 0, "lumber": 180, "stone": 80 },
+        "turns": 3,
+        "production": { "iron_coins": 70 }
+      }
+    }
+  }
+}

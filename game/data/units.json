@@ -1,0 +1,63 @@
+{
+  "guard": {
+    "id": "guard",
+    "name": "Guard",
+    "type": "melee",
+    "description": "A group of spear-wielding guards, strong against small groups of enemies.",
+    "icon": "guard",
+    "requires_barracks_level": 1,
+    "cost": { "food": 1, "lumber": 50 },
+    "turns": 1,
+    "stats": { "attack": 10, "defense": 8, "speed": 5, "count": 3 },
+    "strong_against": [],
+    "weak_against": ["archer"]
+  },
+  "archer": {
+    "id": "archer",
+    "name": "Archer",
+    "type": "ranged",
+    "description": "Ranged fighters who rain arrows from a distance. Effective against grouped enemies.",
+    "icon": "archer",
+    "requires_barracks_level": 2,
+    "cost": { "food": 1, "lumber": 60, "metal": 10 },
+    "turns": 1,
+    "stats": { "attack": 12, "defense": 4, "speed": 4, "count": 3 },
+    "strong_against": [],
+    "weak_against": ["melee_heavy"]
+  },
+  "ranger": {
+    "id": "ranger",
+    "name": "Ranger",
+    "type": "ranged_heavy",
+    "description": "Crossbow-armed rangers. Devastating against armored targets.",
+    "icon": "ranger",
+    "requires_barracks_level": 3,
+    "cost": { "food": 1, "lumber": 80, "metal": 20 },
+    "turns": 2,
+    "stats": { "attack": 18, "defense": 6, "speed": 3, "count": 2 },
+    "strong_against": ["armored"],
+    "weak_against": []
+  },
+  "drakehound": {
+    "id": "drakehound",
+    "name": "Drakehound",
+    "type": "beast",
+    "description": "Quick creatures that hunt in packs. Dangerous in numbers.",
+    "icon": "drakehound",
+    "faction": "enemy",
+    "stats": { "attack": 8, "defense": 4, "speed": 8, "count": 3 },
+    "strong_against": [],
+    "weak_against": ["guard"]
+  },
+  "wall_creature": {
+    "id": "wall_creature",
+    "name": "Wall Creature",
+    "type": "beast_large",
+    "description": "A twisted creature from beyond the Wall. Unknown origin, terrifying presence.",
+    "icon": "wall_creature",
+    "faction": "enemy",
+    "stats": { "attack": 15, "defense": 10, "speed": 3, "count": 1 },
+    "strong_against": ["ranged"],
+    "weak_against": ["guard", "ranger"]
+  }
+}

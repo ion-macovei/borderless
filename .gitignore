@@ -1,0 +1,21 @@
+# Godot
+.godot/
+*.import
+export_presets.cfg
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Secrets
+.mcp.json
+
+# Builds
+build/
+export/
