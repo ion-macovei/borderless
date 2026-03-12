@@ -122,7 +122,7 @@ func _spawn_nodes() -> void:
 		var node: Node2D = WorldMapNodeScene.instantiate()
 		node.position = data["pos"]
 		_territories_layer.add_child(node)
-		node.setup(id, data["name"], data["type"] as int)
+		node.setup(id, data["name"], data["type"])
 		node.node_clicked.connect(_on_node_clicked)
 		_nodes[id] = node
 

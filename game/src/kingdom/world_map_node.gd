@@ -1,5 +1,6 @@
 ## WorldMapNode — A clickable territory/settlement on the world map.
 ## Handles its own visual drawing and click detection.
+## Uses _input() + manual hit-test instead of Area2D (more reliable with Camera2D).
 extends Node2D
 
 enum NodeType { CAPITAL, SETTLEMENT, ENEMY, NEUTRAL, OPEN_LAND }
@@ -38,19 +39,34 @@ func _ready() -> void:
 	_label.text = display_name
 	_label.position = LABEL_OFFSET
 
-	$Area2D.input_pickable = true
-	$Area2D.mouse_entered.connect(_on_hover_enter)
-	$Area2D.mouse_exited.connect(_on_hover_exit)
-	$Area2D.input_event.connect(_on_input_event)
 
-
-func setup(id: String, name: String, type: NodeType) -> void:
+func setup(id: String, name: String, type: int) -> void:
 	node_id = id
 	display_name = name
-	node_type = type
+	node_type = type as NodeType
 	if _label:
 		_label.text = display_name
 	queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			var world_pos := _screen_to_world(event.position)
+			if world_pos.distance_to(global_position) <= RADIUS:
+				node_clicked.emit(node_id, int(node_type))
+				get_viewport().set_input_as_handled()
+
+	elif event is InputEventMouseMotion:
+		var world_pos := _screen_to_world(event.position)
+		var now_hovered := world_pos.distance_to(global_position) <= RADIUS
+		if now_hovered != _hovered:
+			_hovered = now_hovered
+			queue_redraw()
+
+
+func _screen_to_world(screen_pos: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform().affine_inverse() * screen_pos
 
 
 func _draw() -> void:
@@ -65,7 +81,7 @@ func _draw() -> void:
 	# Border
 	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 48, border, 3.0, true)
 
-	# Inner icon placeholder (first letter of type)
+	# Inner icon
 	var icon := _get_type_icon()
 	draw_string(
 		ThemeDB.fallback_font,
@@ -76,22 +92,6 @@ func _draw() -> void:
 		20,
 		Color.WHITE
 	)
-
-
-func _on_hover_enter() -> void:
-	_hovered = true
-	queue_redraw()
-
-
-func _on_hover_exit() -> void:
-	_hovered = false
-	queue_redraw()
-
-
-func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			node_clicked.emit(node_id, node_type)
 
 
 func _get_type_icon() -> String:
