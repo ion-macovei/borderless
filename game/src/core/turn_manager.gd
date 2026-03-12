@@ -58,9 +58,16 @@ func _complete_action(action: Dictionary) -> void:
 			EventBus.units_moved.emit(
 				action["from"],
 				action["to"],
-				action["count"]
+				action.get("count", 0)
 			)
 		"build_settlement":
 			EventBus.settlement_built.emit(action["settlement_data"])
 		"battle":
-			EventBus.battle_started.emit(action["attacker"], action["defender"])
+			# Emit battle_started so AutoBattle overlay can catch it.
+			# AutoBattle listens to battle_started and runs the sequence,
+			# then emits battle_ended when done.
+			var attacker: Dictionary = action.get("attacker", {})
+			var defender: Dictionary = action.get("defender", {})
+			EventBus.battle_started.emit(attacker, defender)
+			# Notification so the player knows it's resolving
+			EventBus.notification_pushed.emit("Battle resolving...", "info")

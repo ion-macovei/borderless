@@ -108,3 +108,57 @@ func found_settlement(territory_id: String, settlement_name: String) -> void:
 		"map_position": t["map_position"],
 	}
 	territories.erase(territory_id)
+
+
+## Returns the full data dict for a built structure, parsed from its raw id.
+## e.g. "barracks_lv2" → looks up structures.json "barracks" level "2"
+func get_structure_data(structure_id: String) -> Dictionary:
+	var path := "res://data/structures.json"
+	if not FileAccess.file_exists(path):
+		return {}
+	var f := FileAccess.open(path, FileAccess.READ)
+	var json := JSON.new()
+	if json.parse(f.get_as_text()) != OK:
+		f.close()
+		return {}
+	f.close()
+	var all_data: Dictionary = json.data
+
+	# Parse "barracks_lv2"
+	var parts := structure_id.split("_lv")
+	if parts.size() < 2:
+		return all_data.get(structure_id, {})
+	var base_id: String   = parts[0]
+	var level_str: String = parts[1]
+	var struct: Dictionary = all_data.get(base_id, {})
+	if struct.is_empty():
+		return {}
+	var level_data: Dictionary = struct.get("levels", {}).get(level_str, {})
+	return {
+		"id":          structure_id,
+		"base_id":     base_id,
+		"level":       int(level_str),
+		"name":        struct.get("name", base_id),
+		"description": struct.get("description", ""),
+		"icon":        struct.get("icon", ""),
+		"production":  level_data.get("production", {}),
+		"cost":        level_data.get("cost", {}),
+		"turns":       level_data.get("turns", 1),
+	}
+
+
+## Returns the unit slots array for a settlement.
+## Each slot is either a unit dict {type, count} or null for empty.
+func get_unit_slots(settlement_id: String) -> Array:
+	var s: Dictionary = get_settlement(settlement_id)
+	if s.is_empty():
+		return []
+	var slots: Array = []
+	var units: Array = s.get("units", [])
+	var total := 8
+	for i in total:
+		if i < units.size():
+			slots.append(units[i])
+		else:
+			slots.append(null)
+	return slots

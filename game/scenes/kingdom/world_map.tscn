@@ -17,3 +17,6 @@ color = Color(0.22, 0.38, 0.18, 1.0)
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, 360)
 zoom = Vector2(1.0, 1.0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10

@@ -38,7 +38,7 @@ var food_capacity: int = 3
 const TURN_COST: int = 10
 
 
-func get_resource(type: Resource) -> int:
+func get_resource(type: ResourceType) -> int:
 	return _resources.get(type, 0)
 
 

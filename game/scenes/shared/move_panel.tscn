@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/move_panel.gd" id="1_mp"]
+
+[node name="MovePanel" type="PanelContainer"]
+script = ExtResource("1_mp")

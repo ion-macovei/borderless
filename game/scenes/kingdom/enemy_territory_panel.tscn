@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/enemy_territory_panel.gd" id="1_etp"]
+
+[node name="EnemyTerritoryPanel" type="PanelContainer"]
+script = ExtResource("1_etp")
