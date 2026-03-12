@@ -1,6 +1,7 @@
 ## UITheme — Centralized style constants and StyleBox factory helpers.
-## Access via the UITheme autoload throughout all UI scripts.
-extends Node
+## Used as a named class (class_name) so any script can access UITheme.X without autoload.
+class_name UITheme
+extends RefCounted
 
 # ─── Palette ─────────────────────────────────────────────────────────────────
 const BG_COLOR      := Color(0.12, 0.10, 0.08, 0.96)
@@ -18,7 +19,7 @@ const WARN_COLOR    := Color(0.85, 0.25, 0.15, 1.0)
 
 # ─── StyleBox factories ───────────────────────────────────────────────────────
 
-func make_panel_style(bg: Color = PANEL_COLOR, border: Color = BORDER_COLOR,
+static func make_panel_style(bg: Color = PANEL_COLOR, border: Color = BORDER_COLOR,
 		border_width: int = 2, corner: int = 4) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
@@ -28,7 +29,7 @@ func make_panel_style(bg: Color = PANEL_COLOR, border: Color = BORDER_COLOR,
 	return s
 
 
-func make_button_style(bg: Color = BTN_COLOR, border: Color = BORDER_COLOR,
+static func make_button_style(bg: Color = BTN_COLOR, border: Color = BORDER_COLOR,
 		corner: int = 4) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
@@ -38,7 +39,7 @@ func make_button_style(bg: Color = BTN_COLOR, border: Color = BORDER_COLOR,
 	return s
 
 
-func make_slot_style(bg: Color = EMPTY_SLOT) -> StyleBoxFlat:
+static func make_slot_style(bg: Color = EMPTY_SLOT) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = BORDER_COLOR
@@ -47,13 +48,13 @@ func make_slot_style(bg: Color = EMPTY_SLOT) -> StyleBoxFlat:
 	return s
 
 
-func make_separator_style() -> StyleBoxFlat:
+static func make_separator_style() -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = BORDER_COLOR
 	return s
 
 
-func apply_label_style(label: Label, size: int = 13, color: Color = TEXT_COLOR,
+static func apply_label_style(label: Label, size: int = 13, color: Color = TEXT_COLOR,
 		bold: bool = false) -> void:
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", size)
@@ -61,17 +62,17 @@ func apply_label_style(label: Label, size: int = 13, color: Color = TEXT_COLOR,
 		label.add_theme_color_override("font_color", ACCENT_COLOR)
 
 
-func apply_button_normal(btn: Button, bg: Color = BTN_COLOR) -> void:
-	btn.add_theme_stylebox_override("normal", make_button_style(bg))
-	btn.add_theme_stylebox_override("hover", make_button_style(BTN_HOVER))
-	btn.add_theme_stylebox_override("pressed", make_button_style(bg.darkened(0.2)))
-	btn.add_theme_stylebox_override("disabled", make_button_style(BTN_DISABLED))
-	btn.add_theme_color_override("font_color", TEXT_COLOR)
+static func apply_button_normal(btn: Button, bg: Color = BTN_COLOR) -> void:
+	btn.add_theme_stylebox_override("normal",    make_button_style(bg))
+	btn.add_theme_stylebox_override("hover",     make_button_style(BTN_HOVER))
+	btn.add_theme_stylebox_override("pressed",   make_button_style(bg.darkened(0.2)))
+	btn.add_theme_stylebox_override("disabled",  make_button_style(BTN_DISABLED))
+	btn.add_theme_color_override("font_color",          TEXT_COLOR)
 	btn.add_theme_color_override("font_disabled_color", Color(TEXT_COLOR, 0.4))
 	btn.add_theme_font_size_override("font_size", 13)
 
 
-func make_hsep() -> HSeparator:
+static func make_hsep() -> HSeparator:
 	var sep := HSeparator.new()
 	sep.add_theme_stylebox_override("separator", make_separator_style())
 	sep.add_theme_constant_override("separation", 2)

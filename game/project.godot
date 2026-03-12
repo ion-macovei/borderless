@@ -22,7 +22,6 @@ GameState="*res://src/core/game_state.gd"
 TurnManager="*res://src/core/turn_manager.gd"
 ResourceManager="*res://src/core/resource_manager.gd"
 EventBus="*res://src/core/event_bus.gd"
-UITheme="*res://src/ui/ui_theme.gd"
 
 [display]
 

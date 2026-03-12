@@ -216,8 +216,7 @@ func _format_cost(cost: Dictionary, turns: int) -> String:
 func _can_afford(cost: Dictionary) -> bool:
 	for key in cost:
 		if RESOURCE_KEY_MAP.has(key):
-			var rtype := RESOURCE_KEY_MAP[key] as ResourceManager.ResourceType
-			if ResourceManager.get_resource(rtype) < cost[key]:
+			if ResourceManager.get_resource(RESOURCE_KEY_MAP[key]) < cost[key]:
 				return false
 	return true
 
