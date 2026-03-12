@@ -243,6 +243,14 @@ func _get_destinations_for(from_id: String) -> Array:
 
 # ─── Input ────────────────────────────────────────────────────────────────────
 
+func _unhandled_input(event: InputEvent) -> void:
+	# Close any open panel when clicking on empty map space.
+	# Fires only if no node or panel button consumed the click first.
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_hide_all_panels()
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
