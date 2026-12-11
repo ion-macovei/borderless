@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blcyqbpa7k441"]
+
+[ext_resource type="Script" path="res://src/ui/barracks_panel.gd" id="1_script"]
+
+[node name="BarracksPanel" type="PanelContainer"]
+script = ExtResource("1_script")

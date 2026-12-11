@@ -156,9 +156,19 @@ func _refresh_dest() -> void:
 		dest_name = GameState.territories[dest_id].get("name", dest_id)
 
 	_dest_label.text  = dest_name
-	_turns_label.text = "1 turn to arrive"
+	_turns_label.text = "%d turn(s) to arrive" % _calc_turns(dest_id)
 
 	_draw_move_line(dest_id)
+
+
+func _calc_turns(dest_id: String) -> int:
+	# Cost = 1 turn per ~800px of map distance, clamped 1-4
+	var from_pos := _get_map_pos(_from_id)
+	var to_pos   := _get_map_pos(dest_id)
+	if from_pos == Vector2.ZERO or to_pos == Vector2.ZERO:
+		return 1
+	var dist: float = from_pos.distance_to(to_pos)
+	return clampi(int(ceil(dist / 800.0)), 1, 4)
 
 
 func _draw_move_line(dest_id: String) -> void:
@@ -220,15 +230,28 @@ func _on_move_confirm() -> void:
 	for u in _selected_units:
 		total_count += u.get("count", 1)
 
+	var turns := _calc_turns(dest_id)
 	TurnManager.queue_action({
 		"type":            "move_units",
 		"from":            _from_id,
 		"to":              dest_id,
 		"count":           total_count,
 		"units":           _selected_units,
-		"turns_remaining": 1,
+		"turns_remaining": turns,
 	})
 
-	EventBus.notification_pushed.emit("Units moving to %s." % dest_id, "info")
+	# Reserve the moving units from the origin so they're not counted as stationed there.
+	# Removing them here, then re-adding them at the destination when units_moved fires.
+	if GameState.settlements.has(_from_id):
+		var src: Dictionary = GameState.settlements[_from_id]
+		var src_units: Array = src.get("units", [])
+		for moving_u in _selected_units:
+			for i in src_units.size():
+				if src_units[i].get("type", "") == moving_u.get("type", ""):
+					src_units.remove_at(i)
+					break
+		src["units"] = src_units
+
+	EventBus.notification_pushed.emit("Units moving to %s (%d turn(s))." % [dest_id, turns], "info")
 	_move_line_clear()
 	hide()

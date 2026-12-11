@@ -2,24 +2,24 @@
   "farm": {
     "id": "farm",
     "name": "Farm",
-    "description": "Increases Food capacity by 1.",
+    "description": "Produces Food each turn and raises Food capacity.",
     "icon": "farm",
     "terrain_bonus": ["heartland"],
     "levels": {
       "1": {
         "cost": { "iron_coins": 0, "food": 1, "lumber": 20 },
         "turns": 1,
-        "production": { "food_capacity": 1 }
+        "production": { "food_capacity": 2, "food": 1 }
       },
       "2": {
         "cost": { "iron_coins": 0, "lumber": 60, "stone": 20 },
         "turns": 2,
-        "production": { "food_capacity": 2 }
+        "production": { "food_capacity": 4, "food": 2 }
       },
       "3": {
         "cost": { "iron_coins": 0, "lumber": 120, "stone": 60 },
         "turns": 3,
-        "production": { "food_capacity": 4 }
+        "production": { "food_capacity": 8, "food": 4 }
       }
     }
   },

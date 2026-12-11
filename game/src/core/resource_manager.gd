@@ -24,10 +24,10 @@ const RESOURCE_NAMES: Dictionary = {
 # Starting resources (matching Demacia Rising early game feel)
 var _resources: Dictionary = {
 	ResourceType.IRON_COINS: 500,
-	ResourceType.FOOD:       1,
-	ResourceType.LUMBER:     150,
-	ResourceType.STONE:      0,
-	ResourceType.METAL:      0,
+	ResourceType.FOOD:       3,
+	ResourceType.LUMBER:     200,
+	ResourceType.STONE:      40,
+	ResourceType.METAL:      40,
 	ResourceType.VALOR:      0,
 }
 

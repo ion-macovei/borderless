@@ -29,6 +29,11 @@ func advance_turn() -> void:
 func queue_action(action: Dictionary) -> void:
 	# action = { type, data, turns_remaining }
 	_queued_actions.append(action)
+	EventBus.action_queued.emit()
+
+
+func get_queued_actions() -> Array:
+	return _queued_actions
 
 
 func _resolve_all_actions() -> void:
@@ -53,13 +58,38 @@ func _complete_action(action: Dictionary) -> void:
 		"build_structure":
 			EventBus.structure_built.emit(action["settlement_id"], action["structure_id"])
 		"train_unit":
-			EventBus.unit_trained.emit(action["settlement_id"], action["unit_type"])
+			var unit_type: String = action.get("unit_type", action.get("unit_id", ""))
+			var count: int = int(action.get("count", 1))
+			GameState.add_unit_to_settlement(action["settlement_id"], unit_type, count)
+			EventBus.unit_trained.emit(action["settlement_id"], unit_type)
+		"upgrade_structure":
+			var sid: String = action["settlement_id"]
+			var slot_idx: int = int(action["slot_index"])
+			var base_id: String = action["base_id"]
+			var new_level: int = int(action["target_level"])
+			var new_struct := "%s_lv%d" % [base_id, new_level]
+			GameState.replace_structure_at_slot(sid, slot_idx, new_struct)
+			EventBus.structure_built.emit(sid, new_struct)
 		"move_units":
-			EventBus.units_moved.emit(
-				action["from"],
-				action["to"],
-				action.get("count", 0)
-			)
+			# Add the carried units to the destination settlement.
+			var to_id: String = action["to"]
+			var carried: Array = action.get("units", [])
+			if GameState.settlements.has(to_id):
+				var dst: Dictionary = GameState.settlements[to_id]
+				var dst_units: Array = dst.get("units", [])
+				for u in carried:
+					var ut: String = u.get("type", "")
+					var ct: int = int(u.get("count", 1))
+					var merged := false
+					for existing in dst_units:
+						if existing.get("type", "") == ut:
+							existing["count"] = int(existing.get("count", 0)) + ct
+							merged = true
+							break
+					if not merged:
+						dst_units.append({ "type": ut, "count": ct })
+				dst["units"] = dst_units
+			EventBus.units_moved.emit(action["from"], to_id, int(action.get("count", 0)))
 		"build_settlement":
 			EventBus.settlement_built.emit(action["settlement_data"])
 		"battle":

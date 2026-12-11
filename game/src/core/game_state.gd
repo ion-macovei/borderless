@@ -84,6 +84,32 @@ func add_structure_to_settlement(settlement_id: String, structure_id: String) ->
 	push_warning("GameState: No empty slot in " + settlement_id)
 
 
+func replace_structure_at_slot(settlement_id: String, slot_index: int, structure_id: String) -> void:
+	if not settlements.has(settlement_id):
+		return
+	var s: Dictionary = settlements[settlement_id]
+	var arr: Array = s.get("structures", [])
+	while arr.size() <= slot_index:
+		arr.append("")
+	arr[slot_index] = structure_id
+	s["structures"] = arr
+
+
+func add_unit_to_settlement(settlement_id: String, unit_type: String, count: int) -> void:
+	if not settlements.has(settlement_id):
+		return
+	var s: Dictionary = settlements[settlement_id]
+	var units: Array = s.get("units", [])
+	# Merge with existing group of same type
+	for u in units:
+		if u.get("type", "") == unit_type:
+			u["count"] = int(u.get("count", 0)) + count
+			s["units"] = units
+			return
+	units.append({ "type": unit_type, "count": count })
+	s["units"] = units
+
+
 func convert_territory_to_open_land(territory_id: String) -> void:
 	if not territories.has(territory_id):
 		return

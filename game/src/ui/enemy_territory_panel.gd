@@ -154,6 +154,9 @@ func setup(territory_id: String) -> void:
 func _refresh() -> void:
 	var t: Dictionary = GameState.get_territory(_territory_id)
 	if t.is_empty():
+		# Fall back to settlements (enemy settlements live there in current build)
+		t = GameState.get_settlement(_territory_id)
+	if t.is_empty():
 		return
 
 	_name_label.text = t.get("name", "Unknown").to_upper()
@@ -183,12 +186,20 @@ func _rebuild_unit_slots() -> void:
 	for child in _unit_grid.get_children():
 		child.queue_free()
 
-	# Player units stationed here — none initially on enemy territory
+	# Read stationed units from settlement entry (raider_outpost etc.)
+	var stationed: Array = []
+	if GameState.settlements.has(_territory_id):
+		stationed = GameState.settlements[_territory_id].get("units", [])
+
 	for i in TOTAL_UNIT_SLOTS:
 		var slot_btn := Button.new()
 		slot_btn.custom_minimum_size = Vector2(64, 48)
 
-		if i >= 4:
+		if i < stationed.size():
+			var u: Dictionary = stationed[i]
+			slot_btn.text = "%s\n×%d" % [u.get("type", "?").capitalize(), int(u.get("count", 1))]
+			UITheme.apply_button_normal(slot_btn, UITheme.PANEL_COLOR)
+		elif i >= 4:
 			slot_btn.text = "🔒"
 			slot_btn.disabled = true
 			slot_btn.add_theme_stylebox_override("normal", UITheme.make_slot_style(UITheme.LOCKED_SLOT))
@@ -243,14 +254,17 @@ func _show_enemy_info(unit_type: String) -> void:
 
 func _on_battle_pressed() -> void:
 	var t: Dictionary = GameState.get_territory(_territory_id)
+	if t.is_empty():
+		t = GameState.get_settlement(_territory_id)
 
-	# Build attacker data from player settlement units (capital for now)
+	# Use units stationed AT this enemy territory only (they have to march here first).
 	var player_units: Array = []
-	for sid in GameState.settlements:
-		var s: Dictionary = GameState.settlements[sid]
-		if s.get("owner", "") == "player":
-			for u in s.get("units", []):
-				player_units.append(u)
+	if GameState.settlements.has(_territory_id):
+		player_units = GameState.settlements[_territory_id].get("units", []).duplicate(true)
+
+	if player_units.is_empty():
+		EventBus.notification_pushed.emit("Move units here before attacking.", "warning")
+		return
 
 	var attacker := {
 		"settlement_id": "player",
@@ -262,14 +276,8 @@ func _on_battle_pressed() -> void:
 		"rewards": t.get("rewards", {}),
 	}
 
-	TurnManager.queue_action({
-		"type":            "battle",
-		"attacker":        attacker,
-		"defender":        defender,
-		"turns_remaining": 1,
-	})
-
-	EventBus.notification_pushed.emit("Battle queued — advance turn to resolve.", "info")
+	# Start battle immediately
+	EventBus.battle_started.emit(attacker, defender)
 	hide()
 
 

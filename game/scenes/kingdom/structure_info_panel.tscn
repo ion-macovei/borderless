@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cl0b8m5kmn2yy"]
+
+[ext_resource type="Script" path="res://src/ui/structure_info_panel.gd" id="1_script"]
+
+[node name="StructureInfoPanel" type="PanelContainer"]
+script = ExtResource("1_script")

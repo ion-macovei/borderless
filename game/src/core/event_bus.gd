@@ -26,6 +26,9 @@ signal units_moved(from_settlement: String, to_territory: String, unit_count: in
 signal battle_started(attacker_data: Dictionary, defender_data: Dictionary)
 signal battle_ended(result: Dictionary)
 
+# --- Action queue ---
+signal action_queued()
+
 # --- UI signals ---
 signal panel_open_requested(panel_type: String, data: Dictionary)
 signal panel_close_requested(panel_type: String)

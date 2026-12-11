@@ -158,8 +158,8 @@ func _refresh() -> void:
 	_name_label.text  = s.get("name", "Unknown").to_upper()
 	_type_label.text  = s.get("type", "settlement").to_upper()
 
-	# Max slots unlocked by level (2 per level, minimum 2)
-	var unlocked_slots: int = clampi(level * 2, 2, TOTAL_STRUCTURE_SLOTS)
+	# Structure slots unlock: Lv1=2, Lv2=3, Lv3=4, Lv4=4
+	var unlocked_slots: int = clampi(level + 1, 2, 4)
 	_rebuild_structure_slots(s, unlocked_slots)
 	_rebuild_unit_slots(s, level)
 
@@ -200,7 +200,16 @@ func _rebuild_structure_slots(s: Dictionary, unlocked: int) -> void:
 			var display := _format_structure_id(raw)
 			slot_btn.text = display
 			UITheme.apply_button_normal(slot_btn, UITheme.PANEL_COLOR)
-			# Filled slots show info (no action for now — future expansion)
+			# Filled-slot click opens Structure Info panel (sprite, stats, UPGRADE).
+			var slot_idx_filled := i
+			var raw_id := raw
+			slot_btn.pressed.connect(func() -> void:
+				EventBus.panel_open_requested.emit("structure_info", {
+					"settlement_id": _settlement_id,
+					"slot_index":    slot_idx_filled,
+					"structure_id":  raw_id,
+				})
+			)
 
 		slot_btn.add_theme_font_size_override("font_size", 12)
 		_structure_grid.add_child(slot_btn)
@@ -211,8 +220,12 @@ func _rebuild_unit_slots(s: Dictionary, level: int) -> void:
 		child.queue_free()
 
 	var units: Array = s.get("units", [])
-	# Unlock 4 unit slots at Lv1, 8 at Lv2+
-	var unlocked_unit_slots: int = 4 if level < 2 else TOTAL_UNIT_SLOTS
+	# Unit cap = capital level + sum of barracks levels (matches BarracksPanel cap rule).
+	var barracks_total: int = 0
+	for raw in s.get("structures", []):
+		if typeof(raw) == TYPE_STRING and raw.begins_with("barracks_lv"):
+			barracks_total += int(raw.split("lv")[1])
+	var unlocked_unit_slots: int = clampi(level + barracks_total, 2, TOTAL_UNIT_SLOTS)
 
 	# Flatten units array into a per-slot list
 	var flat_units: Array = []
@@ -237,10 +250,14 @@ func _rebuild_unit_slots(s: Dictionary, level: int) -> void:
 			var slot_idx := i
 			slot_btn.pressed.connect(func(): _toggle_unit_selection(slot_idx))
 		else:
-			slot_btn.text = "—"
-			slot_btn.disabled = true
-			slot_btn.add_theme_stylebox_override("normal", UITheme.make_slot_style(UITheme.EMPTY_SLOT))
-			slot_btn.add_theme_stylebox_override("disabled", UITheme.make_slot_style(UITheme.EMPTY_SLOT))
+			# Empty unit slot — click to train a unit
+			slot_btn.text = "+"
+			UITheme.apply_button_normal(slot_btn, UITheme.EMPTY_SLOT)
+			slot_btn.pressed.connect(func() -> void:
+				EventBus.panel_open_requested.emit("train_units", {
+					"settlement_id": _settlement_id,
+				})
+			)
 
 		slot_btn.add_theme_font_size_override("font_size", 11)
 		_unit_grid.add_child(slot_btn)

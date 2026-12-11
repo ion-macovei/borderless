@@ -19,3 +19,6 @@ desktop.ini
 # Builds
 build/
 export/
+
+# Third-party reference art (not redistributable)
+docs/research/demacia-rising/images/

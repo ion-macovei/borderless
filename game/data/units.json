@@ -1,63 +1,89 @@
 {
-  "guard": {
-    "id": "guard",
-    "name": "Guard",
+  "warrior": {
+    "id": "warrior",
+    "name": "Warrior",
     "type": "melee",
-    "description": "A group of spear-wielding guards, strong against small groups of enemies.",
-    "icon": "guard",
+    "description": "Sword-and-shield levy. Cheap, reliable, comes in groups of 3.",
+    "icon": "warrior",
+    "sprite_dir": "warrior",
     "requires_barracks_level": 1,
-    "cost": { "food": 1, "lumber": 50 },
+    "cost": { "food": 1, "lumber": 30 },
     "turns": 1,
-    "stats": { "attack": 10, "defense": 8, "speed": 5, "count": 3 },
-    "strong_against": [],
-    "weak_against": ["archer"]
+    "stats": { "attack": 1, "speed": 2, "health": 2, "count": 3 },
+    "role": "melee"
   },
   "archer": {
     "id": "archer",
     "name": "Archer",
     "type": "ranged",
-    "description": "Ranged fighters who rain arrows from a distance. Effective against grouped enemies.",
+    "description": "Bowmen. Stay in the back line and rain arrows.",
     "icon": "archer",
-    "requires_barracks_level": 2,
-    "cost": { "food": 1, "lumber": 60, "metal": 10 },
+    "sprite_dir": "archer",
+    "requires_barracks_level": 1,
+    "cost": { "food": 1, "lumber": 40, "metal": 10 },
     "turns": 1,
-    "stats": { "attack": 12, "defense": 4, "speed": 4, "count": 3 },
-    "strong_against": [],
-    "weak_against": ["melee_heavy"]
+    "stats": { "attack": 2, "speed": 2, "health": 1, "count": 2 },
+    "role": "ranged"
   },
-  "ranger": {
-    "id": "ranger",
-    "name": "Ranger",
-    "type": "ranged_heavy",
-    "description": "Crossbow-armed rangers. Devastating against armored targets.",
-    "icon": "ranger",
-    "requires_barracks_level": 3,
-    "cost": { "food": 1, "lumber": 80, "metal": 20 },
+  "heavy_soldier": {
+    "id": "heavy_soldier",
+    "name": "Heavy Soldier",
+    "type": "melee_heavy",
+    "description": "Armored shock infantry. Slow but tough, comes in pairs.",
+    "icon": "heavy_soldier",
+    "sprite_dir": "heavy-soldier",
+    "requires_barracks_level": 2,
+    "cost": { "food": 2, "lumber": 50, "metal": 15 },
     "turns": 2,
-    "stats": { "attack": 18, "defense": 6, "speed": 3, "count": 2 },
-    "strong_against": ["armored"],
-    "weak_against": []
+    "stats": { "attack": 2, "speed": 1, "health": 3, "count": 2 },
+    "role": "melee"
   },
-  "drakehound": {
-    "id": "drakehound",
-    "name": "Drakehound",
+  "wolflord": {
+    "id": "wolflord",
+    "name": "Wolflord",
+    "type": "hero",
+    "description": "Champion of Segetuza. Hero unit with a charged ability. One per group.",
+    "icon": "wolflord",
+    "sprite_dir": "wolflord",
+    "requires_barracks_level": 3,
+    "cost": { "food": 3, "lumber": 60, "metal": 20, "valor": 10 },
+    "turns": 3,
+    "stats": { "attack": 3, "speed": 2, "health": 3, "count": 1 },
+    "role": "hero",
+    "unique": true,
+    "ability_name": "Wolf Howl"
+  },
+  "enemy_legionary": {
+    "id": "enemy_legionary",
+    "name": "Legionary",
+    "type": "melee",
+    "description": "Aetorian heavy infantry.",
+    "icon": "enemy_legionary",
+    "sprite_dir": "enemy-legionary",
+    "faction": "enemy",
+    "stats": { "attack": 1, "speed": 2, "health": 2, "count": 1 },
+    "role": "melee"
+  },
+  "enemy_slinger": {
+    "id": "enemy_slinger",
+    "name": "Slinger",
+    "type": "ranged",
+    "description": "Aetorian skirmisher with a sling.",
+    "icon": "enemy_slinger",
+    "sprite_dir": "enemy-slinger",
+    "faction": "enemy",
+    "stats": { "attack": 1, "speed": 2, "health": 1, "count": 1 },
+    "role": "ranged"
+  },
+  "enemy_dire_wolf": {
+    "id": "enemy_dire_wolf",
+    "name": "Dire Wolf",
     "type": "beast",
-    "description": "Quick creatures that hunt in packs. Dangerous in numbers.",
-    "icon": "drakehound",
+    "description": "Twisted wolves that hunt the borderlands.",
+    "icon": "enemy_dire_wolf",
+    "sprite_dir": "enemy-dire-wolf",
     "faction": "enemy",
-    "stats": { "attack": 8, "defense": 4, "speed": 8, "count": 3 },
-    "strong_against": [],
-    "weak_against": ["guard"]
-  },
-  "wall_creature": {
-    "id": "wall_creature",
-    "name": "Wall Creature",
-    "type": "beast_large",
-    "description": "A twisted creature from beyond the Wall. Unknown origin, terrifying presence.",
-    "icon": "wall_creature",
-    "faction": "enemy",
-    "stats": { "attack": 15, "defense": 10, "speed": 3, "count": 1 },
-    "strong_against": ["ranged"],
-    "weak_against": ["guard", "ranger"]
+    "stats": { "attack": 2, "speed": 3, "health": 1, "count": 1 },
+    "role": "melee"
   }
 }
